@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisão de Matemática - 3º Trimestre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #64ffda;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.1em;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            border-radius: 12px;
+            color: #e0e0e0;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: rgba(100, 255, 218, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(100, 255, 218, 0.3);
+        }
+
+        .content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subtabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .subtab {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(100, 255, 218, 0.3);
+            border-radius: 8px;
+            color: #64ffda;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .subtab:hover {
+            background: rgba(100, 255, 218, 0.15);
+        }
+
+        .subtab.active {
+            background: rgba(100, 255, 218, 0.25);
+            border-color: #64ffda;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section h2 {
+            color: #64ffda;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .section h3 {
+            color: #a78bfa;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .section p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #d0d0d0;
+        }
+
+        .formula {
+            background: rgba(100, 255, 218, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #64ffda;
+            font-size: 1.2em;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .example {
+            background: rgba(167, 139, 250, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #a78bfa;
+        }
+
+        .tip {
+            background: rgba(251, 191, 36, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #fbbf24;
+        }
+
+        .tip strong {
+            color: #fbbf24;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .question-number {
+            color: #64ffda;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            margin-bottom: 25px;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: #64ffda;
+            background: rgba(100, 255, 218, 0.1);
+        }
+
+        .option.correct {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        .option.incorrect {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .explanation {
+            background: rgba(100, 255, 218, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #64ffda;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .explanation strong {
+            color: #64ffda;
+        }
+
+        .next-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+            margin-top: 20px;
+        }
+
+        .next-btn.show {
+            display: inline-block;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(100, 255, 218, 0.3);
+        }
+
+        .progress {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Revisão de Matemática</h1>
+            <p class="subtitle">Prova 30/09/25 • 3º Trimestre • Valor: 4,0</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('fracoes')">Frações Afim</button>
+            <button class="tab" onclick="showTab('funcao-constante')">Função Constante</button>
+            <button class="tab" onclick="showTab('graficos')">Gráficos</button>
+            <button class="tab" onclick="showTab('equacao-1-grau')">Equação 1º Grau</button>
+            <button class="tab" onclick="showTab('estatistica')">Estatística</button>
+            <button class="tab" onclick="showTab('equacao-reta')">Equação da Reta</button>
+            <button class="tab" onclick="showTab('quiz')">🎯 Quiz (50 Questões)</button>
+        </div>
+
+        <!-- Frações Afim -->
+        <div id="fracoes" class="content active">
+            <div class="subtabs">
+                <button class="subtab active" onclick="showSubtab('fracoes', 'teoria')">📖 Teoria</button>
+                <button class="subtab" onclick="showSubtab('fracoes', 'dicas')">💡 Dicas</button>
+                <button class="subtab" onclick="showSubtab('fracoes', 'curiosidades')">🌟 Curiosidades</button>
+            </div>
+
+            <div id="fracoes-teoria" class="section subtab-content">
+                <h2>Frações e Função Afim</h2>
+                
+                <h3>O que é uma Fração?</h3>
+                <p>Uma fração representa uma parte de um todo. É formada por dois números: o <strong>numerador</strong> (em cima) e o <strong>denominador</strong> (embaixo).</p>
+                
+                <div class="formula">
+                    Fração = numerador / denominador
+                </div>
+
+                <h3>Operações com Frações</h3>
+                <p><strong>Adição e Subtração:</strong> É necessário ter o mesmo denominador (MMC).</p>
+                
+                <div class="example">
+                    <strong>Exemplo:</strong> 1/4 + 2/4 = 3/4<br>
+                    <strong>Com denominadores diferentes:</strong> 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2
+                </div>
+
+                <p><strong>Multiplicação:</strong> Multiplica numerador com numerador e denominador com denominador.</p>
+                
+                <div class="example">
+                    <strong>Exemplo:</strong> 2/3 × 3/4 = 6/12 = 1/2
+                </div>
+
+                <p><strong>Divisão:</strong> Mantém a primeira fração e multiplica pelo inverso da segunda.</p>
+                
+                <div class="example">
+                    <strong>Exemplo:</strong> 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6
+                </div>
+
+                <h3>Função Afim</h3>
+                <p>A função afim é uma função do tipo f(x) = ax + b, onde:</p>
+                <ul>
+                    <li><strong>a</strong> é o coeficiente angular (inclinação da reta)</li>
+                    <li><strong>b</strong> é o coeficiente linear (onde a reta corta o eixo y)</li>
+                </ul>
+
+                <div class="formula">
+                    f(x) = ax + b
+                </div>
+
+                <div class="example">
+                    <strong>Exemplo:</strong> f(x) = 2x + 3<br>
+                    Se x = 2, então f(2) = 2(2) + 3 = 4 + 3 = 7
+                </div>
+            </div>
+
+            <div id="fracoes-dicas" class="section subtab-content" style="display:none;">
+                <h2>💡 Dicas para Frações e Função Afim</h2>
+                
+                <div class="tip">
+                    <strong>Dica 1:</strong> Para somar frações com denominadores diferentes, sempre encontre o MMC (Mínimo Múltiplo Comum) dos denominadores primeiro!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 2:</strong> Na divisão de frações, lembre-se: "conserva a primeira e multiplica pelo inverso da segunda" - macete CFC (Conserva, Flipa, Calcula)!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 3:</strong> Sempre simplifique suas frações no final! Procure o maior divisor comum entre numerador e denominador.
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 4:</strong> Na função afim f(x) = ax + b, se a > 0, a função é crescente. Se a < 0, é decrescente.
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 5:</strong> O valor de b na função afim te dá diretamente onde a reta corta o eixo Y (quando x = 0).
+                </div>
+            </div>
+
+            <div id="fracoes-curiosidades" class="section subtab-content" style="display:none;">
+                <h2>🌟 Curiosidades sobre Frações</h2>
+                
+                <p><strong>🏛️ Frações no Egito Antigo:</strong> Os egípcios só trabalhavam com frações unitárias (numerador 1). Para representar 3/4, eles escreviam como 1/2 + 1/4!</p>
+
+                <p><strong>🍕 Frações no dia a dia:</strong> Quando você pede uma pizza, está trabalhando com frações! Se você comer 3 de 8 fatias, comeu 3/8 da pizza.</p>
+
+                <p><strong>🎵 Música e Frações:</strong> As notas musicais são baseadas em frações! Uma mínima vale 1/2 de uma semibreve, uma semínima vale 1/4.</p>
+
+                <p><strong>📱 Resolução de tela:</strong> Quando dizemos que uma imagem tem "1/4 da tela", estamos usando frações para descrever proporções!</p>
+
+                <p><strong>🏺 Função Afim na História:</strong> René Descartes criou o plano cartesiano no século XVII, revolucionando a matemática ao unir álgebra e geometria!</p>
+            </div>
+        </div>
+
+        <!-- Função Constante -->
+        <div id="funcao-constante" class="content">
+            <div class="subtabs">
+                <button class="subtab active" onclick="showSubtab('funcao-constante', 'teoria')">📖 Teoria</button>
+                <button class="subtab" onclick="showSubtab('funcao-constante', 'dicas')">💡 Dicas</button>
+                <button class="subtab" onclick="showSubtab('funcao-constante', 'curiosidades')">🌟 Curiosidades</button>
+            </div>
+
+            <div id="funcao-constante-teoria" class="section subtab-content">
+                <h2>Função Constante</h2>
+                
+                <h3>Definição</h3>
+                <p>A função constante é um tipo especial de função onde o valor de f(x) é sempre o mesmo, independente do valor de x.</p>
+                
+                <div class="formula">
+                    f(x) = c (onde c é uma constante)
+                </div>
+
+                <div class="example">
+                    <strong>Exemplo:</strong> f(x) = 5<br>
+                    Não importa o valor de x, o resultado sempre será 5:<br>
+                    f(1) = 5, f(10) = 5, f(-3) = 5, f(100) = 5
+                </div>
+
+                <h3>Gráfico da Função Constante</h3>
+                <p>O gráfico de uma função constante é sempre uma <strong>reta horizontal</strong> que corta o eixo y no valor da constante.</p>
+
+                <div class="example">
+                    <strong>Características do gráfico:</strong>
+                    <ul>
+                        <li>É uma reta paralela ao eixo x</li>
+                        <li>Passa pelo ponto (0, c) no eixo y</li>
+                        <li>Não tem inclinação (coeficiente angular = 0)</li>
+                        <li>Todos os pontos têm a mesma coordenada y</li>
+                    </ul>
+                </div>
+
+                <h3>Propriedades</h3>
+                <ul>
+                    <li>A função constante é um caso especial da função afim onde a = 0</li>
+                    <li>O domínio é todos os números reais (ℝ)</li>
+                    <li>A imagem é apenas o valor constante {c}</li>
+                    <li>É uma função sobrejetora apenas se o contradomínio for {c}</li>
+                </ul>
+            </div>
+
+            <div id="funcao-constante-dicas" class="section subtab-content" style="display:none;">
+                <h2>💡 Dicas para Função Constante</h2>
+                
+                <div class="tip">
+                    <strong>Dica 1:</strong> Se você vir f(x) = k (onde k é um número qualquer), já sabe: é função constante e o gráfico será uma reta horizontal!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 2:</strong> Na função constante, você pode substituir x por QUALQUER número e o resultado será sempre o mesmo. Use isso para verificar se é realmente constante!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 3:</strong> Para desenhar o gráfico, basta marcar o valor constante no eixo y e traçar uma linha horizontal por esse ponto.
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 4:</strong> Função constante tem taxa de variação ZERO - ou seja, não cresce nem decresce, permanece igual.
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 5:</strong> Cuidado! f(x) = 0 também é função constante (a constante é zero), e seu gráfico é o próprio eixo x.
+                </div>
+            </div>
+
+            <div id="funcao-constante-curiosidades" class="section subtab-content" style="display:none;">
+                <h2>🌟 Curiosidades sobre Função Constante</h2>
+                
+                <p><strong>🌡️ Temperatura constante:</strong> Um termostato mantém a temperatura ambiente constante. Se programado para 23°C, a temperatura T(t) = 23 em qualquer tempo t!</p>
+
+                <p><strong>💰 Valor fixo:</strong> Assinaturas mensais de streaming são funções constantes - você paga o mesmo valor C(mês) = 39,90, independente de quantos meses você assine.</p>
+
+                <p><strong>🏎️ Velocidade de cruzeiro:</strong> Quando um carro anda em velocidade constante de 100 km/h, a função velocidade v(t) = 100 é uma função constante!</p>
+
+                <p><strong>🎨 Fato matemático:</strong> A derivada de uma função constante é sempre zero, o que faz sentido - não há mudança, não há taxa de variação!</p>
+
+                <p><strong>🎯 Paradoxo interessante:</strong> Uma função constante é ao mesmo tempo uma função par E uma função ímpar (exceto f(x) = 0)!</p>
+            </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div id="graficos" class="content">
+            <div class="subtabs">
+                <button class="subtab active" onclick="showSubtab('graficos', 'teoria')">📖 Teoria</button>
+                <button class="subtab" onclick="showSubtab('graficos', 'dicas')">💡 Dicas</button>
+                <button class="subtab" onclick="showSubtab('graficos', 'curiosidades')">🌟 Curiosidades</button>
+            </div>
+
+            <div id="graficos-teoria" class="section subtab-content">
+                <h2>Gráficos de Funções</h2>
+                
+                <h3>Plano Cartesiano</h3>
+                <p>O plano cartesiano é formado por dois eixos perpendiculares:</p>
+                <ul>
+                    <li><strong>Eixo x (horizontal):</strong> eixo das abscissas</li>
+                    <li><strong>Eixo y (vertical):</strong> eixo das ordenadas</li>
+                    <li><strong>Origem:</strong> ponto (0, 0) onde os eixos se cruzam</li>
+                </ul>
+
+                <h3>Como Ler um Ponto</h3>
+                <p>Um ponto P é representado por (x, y), onde:</p>
+                <ul>
+                    <li>x é a coordenada horizontal (distância do eixo y)</li>
+                    <li>y é a coordenada vertical (distância do eixo x)</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Exemplo:</strong> O ponto (3, 5) significa:<br>
+                    - 3 unidades à direita do eixo y<br>
+                    - 5 unidades acima do eixo x
+                </div>
+
+                <h3>Tipos de Gráficos</h3>
+                <p><strong>Função Afim:</strong> Gráfico é uma reta inclinada</p>
+                <p><strong>Função Constante:</strong> Gráfico é uma reta horizontal</p>
+                <p><strong>Função Linear:</strong> Gráfico é uma reta que passa pela origem (0,0)</p>
+
+                <h3>Analisando Crescimento e Decrescimento</h3>
+                <ul>
+                    <li><strong>Função Crescente:</strong> Quando x aumenta, y também aumenta (reta subindo da esquerda para direita)</li>
+                    <li><strong>Função Decrescente:</strong> Quando x aumenta, y diminui (reta descendo da esquerda para direita)</li>
+                    <li><strong>Função Constante:</strong> Não cresce nem decresce (reta horizontal)</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Para desenhar um gráfico:</strong>
+                    <ol>
+                        <li>Monte uma tabela com valores de x e calcule f(x)</li>
+                        <li>Marque os pontos (x, f(x)) no plano cartesiano</li>
+                        <li>Conecte os pontos</li>
+                        <li>Para funções afins, 2 pontos são suficientes!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div id="graficos-dicas" class="section subtab-content" style="display:none;">
+                <h2>💡 Dicas para Gráficos</h2>
+                
+                <div class="tip">
+                    <strong>Dica 1:</strong> Para desenhar uma função afim, calcule apenas 2 pontos! Uma reta precisa de apenas dois pontos para ser desenhada.
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 2:</strong> Sempre escolha x = 0 como um dos pontos - isso te dá diretamente o coeficiente linear b (onde a reta corta o eixo y)!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 3:</strong> Use uma régua para traçar retas! Gráficos precisam de precisão.
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 4:</strong> Se a reta passa pela origem (0,0), você tem uma função linear (f(x) = ax, onde b = 0).
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 5:</strong> Para verificar se seu gráfico está correto, escolha um ponto da reta e substitua na função - os valores devem bater!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 6:</strong> Marque sempre as escalas nos eixos x e y - isso ajuda na leitura do gráfico!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 7:</strong> O coeficiente angular 'a' indica a inclinação: quanto maior o |a|, mais inclinada a reta!
+                </div>
+            </div>
+
+            <div id="graficos-curiosidades" class="section subtab-content" style="display:none;">
+                <h2>🌟 Curiosidades sobre Gráficos</h2>
+                
+                <p><strong>🔭 René Descartes:</strong> O plano cartesiano foi criado por René Descartes no século XVII. Conta-se que ele teve a ideia ao observar uma mosca no teto do seu quarto!</p>
+
+                <p><strong>📈 Gráficos na Bolsa:</strong> Os gráficos de ações na bolsa de valores são variações de funções! Traders analisam esses gráficos para tomar decisões de compra e venda.</p>
+
+                <p><strong>🎮 Jogos e Gráficos:</strong> Todo jogo 2D usa o plano cartesiano! A posição dos personagens é dada por coordenadas (x, y).</p>
+
+                <p><strong>🗺️ GPS e Coordenadas:</strong> O GPS do seu celular usa coordenadas (latitude e longitude) baseadas no conceito do plano cartesiano!</p>
+
+                <p><strong>📊 Florence Nightingale:</strong> A enfermeira Florence Nightingale foi pioneira no uso de gráficos para visualizar dados de saúde no século XIX!</p>
+
+                <p><strong>🎯 Funções lineares na física:</strong> A famosa fórmula V = V₀ + at (velocidade em movimento uniformemente variado) é uma função afim!</p>
+            </div>
+        </div>
+
+        <!-- Equação do 1º Grau -->
+        <div id="equacao-1-grau" class="content">
+            <div class="subtabs">
+                <button class="subtab active" onclick="showSubtab('equacao-1-grau', 'teoria')">📖 Teoria</button>
+                <button class="subtab" onclick="showSubtab('equacao-1-grau', 'dicas')">💡 Dicas</button>
+                <button class="subtab" onclick="showSubtab('equacao-1-grau', 'curiosidades')">🌟 Curiosidades</button>
+            </div>
+
+            <div id="equacao-1-grau-teoria" class="section subtab-content">
+                <h2>Equação do 1º Grau</h2>
+                
+                <h3>Definição</h3>
+                <p>Uma equação do 1º grau é uma igualdade que possui uma variável (geralmente x) elevada à primeira potência.</p>
+                
+                <div class="formula">
+                    Forma geral: ax + b = 0 (onde a ≠ 0)
+                </div>
+
+                <h3>Método de Resolução</h3>
+                <p>Para resolver uma equação do 1º grau, devemos isolar a variável (x) de um lado da igualdade:</p>
+
+                <div class="example">
+                    <strong>Exemplo 1:</strong> 2x + 6 = 14<br>
+                    2x = 14 - 6<br>
+                    2x = 8<br>
+                    x = 8/2<br>
+                    x = 4
+                </div>
+
+                <div class="example">
+                    <strong>Exemplo 2:</strong> 5x - 3 = 2x + 9<br>
+                    5x - 2x = 9 + 3<br>
+                    3x = 12<br>
+                    x = 12/3<br>
+                    x = 4
+                </div>
+
+                <h3>Princípios Importantes</h3>
+                <ul>
+                    <li><strong>Adicionar/subtrair:</strong> Podemos adicionar ou subtrair o mesmo número em ambos os lados da equação</li>
+                    <li><strong>Multiplicar/dividir:</strong> Podemos multiplicar ou dividir ambos os lados pelo mesmo número (≠ 0)</li>
+                    <li><strong>Regra prática:</strong> Quando mudamos um termo de lado, invertemos seu sinal</li>
+                </ul>
+
+                <h3>Equações com Parênteses</h3>
+                <div class="example">
+                    <strong>Exemplo:</strong> 3(x + 2) = 15<br>
+                    3x + 6 = 15 (aplicando distributiva)<br>
+                    3x = 15 - 6<br>
+                    3x = 9<br>
+                    x = 3
+                </div>
+
+                <h3>Equações com Frações</h3>
+                <div class="example">
+                    <strong>Exemplo:</strong> x/2 + 3 = 7<br>
+                    x/2 = 7 - 3<br>
+                    x/2 = 4<br>
+                    x = 4 × 2<br>
+                    x = 8
+                </div>
+            </div>
+
+            <div id="equacao-1-grau-dicas" class="section subtab-content" style="display:none;">
+                <h2>💡 Dicas para Equações do 1º Grau</h2>
+                
+                <div class="tip">
+                    <strong>Dica 1:</strong> O macete é isolar o x! Deixe todos os termos com x de um lado e os números do outro.
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 2:</strong> "Passa pro outro lado, troca o sinal" - ao mudar um termo de lado, + vira -, × vira ÷, e vice-versa!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 3:</strong> Se tem parênteses, aplique a distributiva PRIMEIRO antes de resolver a equação.
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 4:</strong> Para verificar se sua resposta está correta, substitua o valor de x na equação original - os dois lados devem ser iguais!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 5:</strong> Em equações com frações, você pode multiplicar toda a equação pelo MMC dos denominadores para eliminar as frações!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 6:</strong> Sempre simplifique ao máximo antes de isolar o x - isso facilita muito os cálculos!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 7:</strong> Cuidado com os sinais! A maioria dos erros acontece por trocar sinais incorretamente.
+                </div>
+            </div>
+
+            <div id="equacao-1-grau-curiosidades" class="section subtab-content" style="display:none;">
+                <h2>🌟 Curiosidades sobre Equações</h2>
+                
+                <p><strong>🏺 Babilônios:</strong> As primeiras equações foram resolvidas pelos babilônios há mais de 4000 anos! Eles já resolviam problemas práticos com equações.</p>
+
+                <p><strong>📝 Al-Khwarizmi:</strong> O matemático persa Al-Khwarizmi (século IX) escreveu o livro "Al-Jabr" que deu origem à palavra "Álgebra"!</p>
+
+                <p><strong>⚖️ Equação = Balança:</strong> Uma equação é como uma balança em equilíbrio - o que você faz de um lado, precisa fazer do outro para manter o equilíbrio!</p>
+
+                <p><strong>🎯 Uso prático:</strong> Toda vez que você calcula "quanto falta pra chegar em 100?", você está resolvendo: x + 73 = 100!</p>
+
+                <p><strong>🧮 Símbolo de igualdade (=):</strong> Foi criado por Robert Recorde em 1557. Ele escolheu duas linhas paralelas porque "nada pode ser mais igual"!</p>
+
+                <p><strong>💡 Diofanto:</strong> O matemático grego Diofanto (século III) é considerado o "pai da álgebra". Ele foi um dos primeiros a usar símbolos para representar incógnitas!</p>
+            </div>
+        </div>
+
+        <!-- Estatística -->
+        <div id="estatistica" class="content">
+            <div class="subtabs">
+                <button class="subtab active" onclick="showSubtab('estatistica', 'teoria')">📖 Teoria</button>
+                <button class="subtab" onclick="showSubtab('estatistica', 'dicas')">💡 Dicas</button>
+                <button class="subtab" onclick="showSubtab('estatistica', 'curiosidades')">🌟 Curiosidades</button>
+            </div>
+
+            <div id="estatistica-teoria" class="section subtab-content">
+                <h2>Estatística Básica</h2>
+                
+                <h3>Medidas de Tendência Central</h3>
+                
+                <p><strong>1. Média Aritmética</strong></p>
+                <p>É a soma de todos os valores dividida pela quantidade de valores.</p>
+                
+                <div class="formula">
+                    Média = (soma de todos os valores) ÷ (quantidade de valores)
+                </div>
+
+                <div class="example">
+                    <strong>Exemplo:</strong> Notas: 7, 8, 6, 9, 5<br>
+                    Média = (7 + 8 + 6 + 9 + 5) ÷ 5 = 35 ÷ 5 = 7
+                </div>
+
+                <p><strong>2. Mediana</strong></p>
+                <p>É o valor central de um conjunto de dados ordenados.</p>
+                <ul>
+                    <li>Se a quantidade de dados for ímpar: a mediana é o valor do meio</li>
+                    <li>Se for par: a mediana é a média dos dois valores centrais</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Exemplo 1 (ímpar):</strong> 3, 5, 7, 9, 11<br>
+                    Mediana = 7 (valor central)
+                    
+                    <br><br><strong>Exemplo 2 (par):</strong> 2, 4, 6, 8<br>
+                    Mediana = (4 + 6) ÷ 2 = 5
+                </div>
+
+                <p><strong>3. Moda</strong></p>
+                <p>É o valor que mais aparece no conjunto de dados.</p>
+
+                <div class="example">
+                    <strong>Exemplo:</strong> 3, 5, 5, 7, 5, 9, 2<br>
+                    Moda = 5 (aparece 3 vezes)
+                </div>
+
+                <h3>Amplitude</h3>
+                <p>É a diferença entre o maior e o menor valor.</p>
+                
+                <div class="formula">
+                    Amplitude = Valor Máximo - Valor Mínimo
+                </div>
+
+                <div class="example">
+                    <strong>Exemplo:</strong> Dados: 12, 15, 8, 20, 10<br>
+                    Amplitude = 20 - 8 = 12
+                </div>
+
+                <h3>Frequência</h3>
+                <ul>
+                    <li><strong>Frequência Absoluta:</strong> Número de vezes que um valor aparece</li>
+                    <li><strong>Frequência Relativa:</strong> Razão entre a frequência absoluta e o total</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Exemplo:</strong> Em uma turma de 30 alunos, 12 tiram nota 7<br>
+                    Frequência Absoluta = 12<br>
+                    Frequência Relativa = 12/30 = 0,4 ou 40%
+                </div>
+            </div>
+
+            <div id="estatistica-dicas" class="section subtab-content" style="display:none;">
+                <h2>💡 Dicas para Estatística</h2>
+                
+                <div class="tip">
+                    <strong>Dica 1:</strong> Para calcular a mediana, SEMPRE ordene os dados primeiro! Crescente ou decrescente, tanto faz.
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 2:</strong> Um conjunto pode ter mais de uma moda (bimodal, trimodal) ou nenhuma moda!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 3:</strong> A média é sensível a valores extremos (outliers). Se tiver um valor muito diferente, ele "puxa" a média!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 4:</strong> Para verificar sua média, multiplique o resultado pela quantidade de valores - deve dar a soma original!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 5:</strong> Em conjuntos com quantidade par de elementos, a mediana quase sempre NÃO é um dos valores originais!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 6:</strong> Frequência relativa sempre resulta em um número entre 0 e 1 (ou 0% e 100%). Se der maior que 1, você errou!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 7:</strong> A soma de todas as frequências relativas deve ser sempre 1 (ou 100%) - use isso para verificar seus cálculos!
+                </div>
+            </div>
+
+            <div id="estatistica-curiosidades" class="section subtab-content" style="display:none;">
+                <h2>🌟 Curiosidades sobre Estatística</h2>
+                
+                <p><strong>📊 Origem:</strong> A palavra "estatística" vem do latim "status" (estado), porque antigamente era usada para coletar dados sobre o Estado (população, impostos, etc).</p>
+
+                <p><strong>⚽ Média no futebol:</strong> Quando dizem que um jogador tem "média de 2 gols por jogo", estão usando o conceito de média aritmética!</p>
+
+                <p><strong>🎲 Lei dos Grandes Números:</strong> Se você jogar uma moeda muitas vezes, a média de caras tende a ser 50%. Quanto mais jogadas, mais próximo de 50%!</p>
+
+                <p><strong>💰 Salário mediano vs média:</strong> O salário mediano é mais justo para representar a realidade! Um bilionário numa sala aumenta a média, mas não a mediana.</p>
+
+                <p><strong>📈 Florence Nightingale:</strong> A enfermeira Florence também era estatística! Ela usou gráficos para convencer o governo britânico a melhorar hospitais.</p>
+
+                <p><strong>🌡️ Moda na meteorologia:</strong> A temperatura mais frequente de uma cidade em determinado mês é a moda das temperaturas!</p>
+
+                <p><strong>🎯 Netflix e estatística:</strong> A Netflix usa estatística para recomendar filmes - analisa o que pessoas com gostos parecidos assistiram!</p>
+            </div>
+        </div>
+
+        <!-- Equação da Reta -->
+        <div id="equacao-reta" class="content">
+            <div class="subtabs">
+                <button class="subtab active" onclick="showSubtab('equacao-reta', 'teoria')">📖 Teoria</button>
+                <button class="subtab" onclick="showSubtab('equacao-reta', 'dicas')">💡 Dicas</button>
+                <button class="subtab" onclick="showSubtab('equacao-reta', 'curiosidades')">🌟 Curiosidades</button>
+            </div>
+
+            <div id="equacao-reta-teoria" class="section subtab-content">
+                <h2>Equação da Reta: f(x) = ax + b</h2>
+                
+                <h3>Forma Geral</h3>
+                <div class="formula">
+                    f(x) = ax + b<br>
+                    ou<br>
+                    y = ax + b
+                </div>
+
+                <p>Onde:</p>
+                <ul>
+                    <li><strong>a</strong> = coeficiente angular (inclinação da reta)</li>
+                    <li><strong>b</strong> = coeficiente linear (interseção com eixo y)</li>
+                </ul>
+
+                <h3>Coeficiente Angular (a)</h3>
+                <p>Indica a inclinação da reta:</p>
+                <ul>
+                    <li>Se <strong>a > 0</strong>: reta crescente (sobe da esquerda para direita)</li>
+                    <li>Se <strong>a < 0</strong>: reta decrescente (desce da esquerda para direita)</li>
+                    <li>Se <strong>a = 0</strong>: reta horizontal (função constante)</li>
+                </ul>
+
+                <div class="example">
+                    <strong>Exemplos:</strong><br>
+                    f(x) = 2x + 3 → a = 2 (positivo, reta crescente)<br>
+                    f(x) = -x + 5 → a = -1 (negativo, reta decrescente)<br>
+                    f(x) = 4 → a = 0 (reta horizontal)
+                </div>
+
+                <h3>Coeficiente Linear (b)</h3>
+                <p>Indica onde a reta corta o eixo y (quando x = 0).</p>
+
+                <div class="example">
+                    <strong>Exemplo:</strong> f(x) = 3x + 5<br>
+                    Quando x = 0: f(0) = 3(0) + 5 = 5<br>
+                    A reta corta o eixo y no ponto (0, 5)
+                </div>
+
+                <h3>Calculando o Coeficiente Angular</h3>
+                <p>Dados dois pontos (x₁, y₁) e (x₂, y₂):</p>
+                
+                <div class="formula">
+                    a = (y₂ - y₁) / (x₂ - x₁)
+                </div>
+
+                <div class="example">
+                    <strong>Exemplo:</strong> Pontos A(1, 3) e B(3, 7)<br>
+                    a = (7 - 3) / (3 - 1) = 4 / 2 = 2
+                </div>
+
+                <h3>Encontrando a Equação da Reta</h3>
+                <p><strong>Método 1:</strong> Dados dois pontos</p>
+                <ol>
+                    <li>Calcule o coeficiente angular (a)</li>
+                    <li>Use um dos pontos em y = ax + b para encontrar b</li>
+                    <li>Escreva a equação final</li>
+                </ol>
+
+                <div class="example">
+                    <strong>Exemplo:</strong> Pontos (2, 5) e (4, 9)<br>
+                    a = (9 - 5) / (4 - 2) = 4/2 = 2<br>
+                    Usando (2, 5): 5 = 2(2) + b → 5 = 4 + b → b = 1<br>
+                    <strong>Equação: f(x) = 2x + 1</strong>
+                </div>
+
+                <h3>Retas Paralelas e Perpendiculares</h3>
+                <ul>
+                    <li><strong>Paralelas:</strong> Têm o mesmo coeficiente angular (a₁ = a₂)</li>
+                    <li><strong>Perpendiculares:</strong> O produto dos coeficientes angulares é -1 (a₁ × a₂ = -1)</li>
+                </ul>
+            </div>
+
+            <div id="equacao-reta-dicas" class="section subtab-content" style="display:none;">
+                <h2>💡 Dicas para Equação da Reta</h2>
+                
+                <div class="tip">
+                    <strong>Dica 1:</strong> Para achar b rapidamente: substitua x = 0 na equação, o resultado é b!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 2:</strong> O sinal de 'a' já te diz se a função cresce (+) ou decresce (-). Olhe isso primeiro!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 3:</strong> Para desenhar o gráfico: marque o ponto (0, b) no eixo y e calcule mais um ponto qualquer. Conecte com régua!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 4:</strong> Se a equação não tem o +b (ex: f(x) = 3x), então b = 0 e a reta passa pela origem!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 5:</strong> Quanto maior o |a|, mais inclinada a reta. Compare: f(x) = 10x é mais inclinada que f(x) = 2x.
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 6:</strong> Para verificar se dois pontos pertencem à mesma reta, calcule 'a' usando cada par - se der igual, estão na mesma reta!
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 7:</strong> Cuidado com os sinais na fórmula de a! Respeite a ordem: y₂ - y₁ no numerador e x₂ - x₁ no denominador.
+                </div>
+
+                <div class="tip">
+                    <strong>Dica 8:</strong> Para retas perpendiculares: se uma tem a = 2, a perpendicular tem a = -1/2 (inverte e troca o sinal)!
+                </div>
+            </div>
+
+            <div id="equacao-reta-curiosidades" class="section subtab-content" style="display:none;">
+                <h2>🌟 Curiosidades sobre Equação da Reta</h2>
+                
+                <p><strong>🏗️ Engenharia e rampas:</strong> Engenheiros usam o coeficiente angular para calcular a inclinação de rampas! Uma rampa com a = 0,1 sobe 1 metro a cada 10 metros horizontais.</p>
+
+                <p><strong>✈️ Aviação:</strong> Pilotos usam o conceito de coeficiente angular para calcular a taxa de subida/descida do avião!</p>
+
+                <p><strong>🎿 Pistas de ski:</strong> A inclinação das pistas é medida usando o coeficiente angular. Pistas "pretas" (difíceis) têm |a| maior!</p>
+
+                <p><strong>📉 Economia:</strong> Gráficos de oferta e demanda são retas! A equação dessas retas ajuda a prever preços.</p>
+
+                <p><strong>🌡️ Física:</strong> No movimento uniforme, o gráfico de posição × tempo é uma reta, onde a = velocidade!</p>
+
+                <p><strong>🎯 Geometria Analítica:</strong> René Descartes unificou álgebra e geometria criando esse sistema. Foi uma revolução matemática!</p>
+
+                <p><strong>🏃 Velocímetro:</strong> Quando você acelera uniformemente, o gráfico velocidade × tempo é uma reta com inclinação = aceleração!</p>
+
+                <p><strong>💡 Curiosidade física:</strong> A 2ª Lei de Newton (F = ma) é uma função afim! O gráfico força × aceleração é uma reta onde a = m (massa).</p>
+            </div>
+        </div>
+
+        <!-- Quiz -->
+        <div id="quiz" class="content">
+            <div class="quiz-container">
+                <div class="progress">
+                    <h3>Progresso do Quiz</h3>
+                    <p>Questão <span id="current-q">1</span> de 50</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 2%"></div>
+                    </div>
+                </div>
+
+                <div id="quiz-questions"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de Tabs
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Sistema de Subtabs
+        function showSubtab(section, subtab) {
+            const subtabs = event.target.parentElement.querySelectorAll('.subtab');
+            const contents = document.querySelectorAll(`#${section} .subtab-content`);
+            
+            subtabs.forEach(st => st.classList.remove('active'));
+            contents.forEach(content => content.style.display = 'none');
+            
+            event.target.classList.add('active');
+            document.getElementById(`${section}-${subtab}`).style.display = 'block';
+        }
+
+        // Quiz Data
+        const quizData = [
+            {
+                question: "Qual é o resultado de 1/4 + 1/4?",
+                options: ["1/8", "2/4 ou 1/2", "1/2", "2/8"],
+                correct: 1,
+                explanation: "Somando frações com mesmo denominador: 1/4 + 1/4 = 2/4, que simplificado é 1/2."
+            },
+            {
+                question: "Em uma função constante f(x) = 7, qual é o valor de f(100)?",
+                options: ["100", "7", "700", "107"],
+                correct: 1,
+                explanation: "Em uma função constante, o valor é sempre o mesmo, independente de x. Portanto f(100) = 7."
+            },
+            {
+                question: "Se f(x) = 3x + 2, quanto é f(5)?",
+                options: ["15", "17", "13", "20"],
+                correct: 1,
+                explanation: "Substituindo x = 5: f(5) = 3(5) + 2 = 15 + 2 = 17."
+            },
+            {
+                question: "Qual é a mediana do conjunto: 3, 7, 5, 9, 1?",
+                options: ["5", "7", "3", "1"],
+                correct: 0,
+                explanation: "Ordenando: 1, 3, 5, 7, 9. A mediana é o valor central = 5."
+            },
+            {
+                question: "Na equação 2x + 6 = 18, qual é o valor de x?",
+                options: ["12", "6", "9", "3"],
+                correct: 1,
+                explanation: "2x + 6 = 18 → 2x = 18 - 6 → 2x = 12 → x = 6."
+            },
+            {
+                question: "Em f(x) = -2x + 5, o coeficiente angular é:",
+                options: ["5", "-2", "2", "-5"],
+                correct: 1,
+                explanation: "O coeficiente angular 'a' é o número que multiplica x. Portanto a = -2."
+            },
+            {
+                question: "Qual é o resultado de 2/3 × 3/4?",
+                options: ["6/12 ou 1/2", "5/7", "6/7", "2/4"],
+                correct: 0,
+                explanation: "Multiplicando: 2/3 × 3/4 = (2×3)/(3×4) = 6/12 = 1/2."
+            },
+            {
+                question: "O gráfico de uma função constante é:",
+                options: ["Uma parábola", "Uma reta vertical", "Uma reta horizontal", "Uma reta inclinada"],
+                correct: 2,
+                explanation: "Função constante tem sempre o mesmo valor de y, formando uma reta horizontal."
+            },
+            {
+                question: "Qual a média aritmética de: 8, 6, 10, 4?",
+                options: ["7", "8", "6", "28"],
+                correct: 0,
+                explanation: "Média = (8 + 6 + 10 + 4) ÷ 4 = 28 ÷ 4 = 7."
+            },
+            {
+                question: "Na função f(x) = 4x + 1, qual é o coeficiente linear?",
+                options: ["4", "1", "5", "0"],
+                correct: 1,
+                explanation: "O coeficiente linear 'b' é o termo independente. Portanto b = 1."
+            },
+            {
+                question: "Resolvendo 3x - 9 = 0, encontramos x igual a:",
+                options: ["3", "-3", "9", "0"],
+                correct: 0,
+                explanation: "3x - 9 = 0 → 3x = 9 → x = 9/3 → x = 3."
+            },
+            {
+                question: "Qual é o resultado de 1/2 ÷ 1/4?",
+                options: ["1/8", "1/6", "2", "4"],
+                correct: 2,
+                explanation: "Divisão de frações: 1/2 ÷ 1/4 = 1/2 × 4/1 = 4/2 = 2."
+            },
+            {
+                question: "Se a função f(x) = ax + b passa pelos pontos (0, 3) e tem a = 2, qual a equação?",
+                options: ["f(x) = 2x", "f(x) = 2x + 3", "f(x) = 3x + 2", "f(x) = 5x"],
+                correct: 1,
+                explanation: "O ponto (0, 3) indica que b = 3. Com a = 2, temos f(x) = 2x + 3."
+            },
+            {
+                question: "A moda do conjunto 5, 3, 5, 7, 5, 2 é:",
+                options: ["3", "7", "5", "2"],
+                correct: 2,
+                explanation: "A moda é o valor que mais aparece. O número 5 aparece 3 vezes."
+            },
+            {
+                question: "Qual é a amplitude do conjunto: 12, 5, 18, 7, 3?",
+                options: ["15", "12", "18", "9"],
+                correct: 0,
+                explanation: "Amplitude = maior - menor = 18 - 3 = 15."
+            },
+            {
+                question: "Uma função f(x) = -3x + 5 é:",
+                options: ["Crescente", "Decrescente", "Constante", "Quadrática"],
+                correct: 1,
+                explanation: "Como a = -3 (negativo), a função é decrescente."
+            },
+            {
+                question: "Simplificando 6/9, obtemos:",
+                options: ["3/4", "2/3", "1/2", "6/9"],
+                correct: 1,
+                explanation: "Dividindo numerador e denominador por 3: 6/9 = 2/3."
+            },
+            {
+                question: "Em 5x + 2x = 21, qual o valor de x?",
+                options: ["3", "7", "21", "14"],
+                correct: 0,
+                explanation: "5x + 2x = 21 → 7x = 21 → x = 21/7 → x = 3."
+            },
+            {
+                question: "Se f(x) = 5, qual é f(-10)?",
+                options: ["-50", "5", "-5", "50"],
+                correct: 1,
+                explanation: "Função constante sempre retorna o mesmo valor: f(-10) = 5."
+            },
+            {
+                question: "Qual ponto pertence à reta f(x) = 2x + 1?",
+                options: ["(1, 2)", "(1, 3)", "(2, 4)", "(0, 2)"],
+                correct: 1,
+                explanation: "Testando (1, 3): f(1) = 2(1) + 1 = 3. Correto!"
+            },
+            {
+                question: "A mediana de 4, 8, 6, 10 é:",
+                options: ["6", "7", "8", "5"],
+                correct: 1,
+                explanation: "Ordenando: 4, 6, 8, 10. Mediana = (6 + 8)/2 = 7."
+            },
+            {
+                question: "Quanto é 3/4 - 1/4?",
+                options: ["2/4 ou 1/2", "4/8", "2/0", "1/4"],
+                correct: 0,
+                explanation: "Mesmos denominadores: 3/4 - 1/4 = 2/4 = 1/2."
+            },
+            {
+                question: "Na equação x/3 = 5, x vale:",
+                options: ["15", "5/3", "3", "8"],
+                correct: 0,
+                explanation: "x/3 = 5 → x = 5 × 3 → x = 15."
+            },
+            {
+                question: "O gráfico de f(x) = 2x passa por qual ponto?",
+                options: ["(1, 2)", "(2, 2)", "(1, 3)", "(0, 2)"],
+                correct: 0,
+                explanation: "f(x) = 2x é função linear. Testando: f(1) = 2(1) = 2. O ponto (1, 2) pertence."
+            },
+            {
+                question: "Qual a média de 10, 15 e 20?",
+                options: ["12", "15", "18", "45"],
+                correct: 1,
+                explanation: "Média = (10 + 15 + 20) ÷ 3 = 45 ÷ 3 = 15."
+            },
+            {
+                question: "Resolvendo 2(x + 3) = 14:",
+                options: ["x = 4", "x = 7", "x = 5", "x = 8"],
+                correct: 0,
+                explanation: "2(x + 3) = 14 → 2x + 6 = 14 → 2x = 8 → x = 4."
+            },
+            {
+                question: "Em f(x) = ax + b, se a reta é crescente, então:",
+                options: ["a < 0", "a > 0", "a = 0", "b > 0"],
+                correct: 1,
+                explanation: "Reta crescente significa que a (coeficiente angular) é positivo: a > 0."
+            },
+            {
+                question: "Quanto é 2/5 + 1/5?",
+                options: ["3/10", "3/5", "1/5", "3/25"],
+                correct: 1,
+                explanation: "Mesmo denominador: 2/5 + 1/5 = 3/5."
+            },
+            {
+                question: "Se f(x) = x - 4, quanto é f(10)?",
+                options: ["14", "6", "-4", "10"],
+                correct: 1,
+                explanation: "f(10) = 10 - 4 = 6."
+            },
+            {
+                question: "A moda de 1, 2, 2, 3, 3, 3, 4 é:",
+                options: ["2", "3", "1", "4"],
+                correct: 1,
+                explanation: "O número 3 aparece 3 vezes, mais que qualquer outro."
+            },
+            {
+                question: "Simplificando 10/15:",
+                options: ["5/7", "2/3", "1/2", "10/15"],
+                correct: 1,
+                explanation: "Dividindo por 5: 10/15 = 2/3."
+            },
+            {
+                question: "Na equação 4x = 20, x é igual a:",
+                options: ["4", "5", "16", "24"],
+                correct: 1,
+                explanation: "4x = 20 → x = 20/4 → x = 5."
+            },
+            {
+                question: "Qual é o coeficiente angular de f(x) = 7x?",
+                options: ["0", "7", "1", "x"],
+                correct: 1,
+                explanation: "O coeficiente angular é o número que multiplica x: a = 7."
+            },
+            {
+                question: "A mediana de 2, 5, 8 é:",
+                options: ["2", "5", "8", "15"],
+                correct: 1,
+                explanation: "Já está ordenado. A mediana é o valor central: 5."
+            },
+            {
+                question: "Quanto é 1/3 × 3?",
+                options: ["3/3 ou 1", "1/9", "9", "3"],
+                correct: 0,
+                explanation: "1/3 × 3 = 1/3 × 3/1 = 3/3 = 1."
+            },
+            {
+                question: "Se f(x) = 3x + b e f(0) = 4, quanto vale b?",
+                options: ["3", "4", "0", "7"],
+                correct: 1,
+                explanation: "f(0) = 3(0) + b = b. Se f(0) = 4, então b = 4."
+            },
+            {
+                question: "Resolvendo x + 7 = 12:",
+                options: ["x = 5", "x = 19", "x = 7", "x = 12"],
+                correct: 0,
+                explanation: "x + 7 = 12 → x = 12 - 7 → x = 5."
+            },
+            {
+                question: "Qual é a amplitude de 5, 5, 5, 5?",
+                options: ["5", "0", "20", "1"],
+                correct: 1,
+                explanation: "Amplitude = maior - menor = 5 - 5 = 0."
+            },
+            {
+                question: "Uma reta horizontal tem coeficiente angular:",
+                options: ["Positivo", "Negativo", "Zero", "Infinito"],
+                correct: 2,
+                explanation: "Reta horizontal não tem inclinação, portanto a = 0."
+            },
+            {
+                question: "Quanto é 5/6 - 2/6?",
+                options: ["3/6 ou 1/2", "7/6", "3/0", "3/12"],
+                correct: 0,
+                explanation: "5/6 - 2/6 = 3/6 = 1/2."
+            },
+            {
+                question: "Se f(x) = -x + 5, qual é f(5)?",
+                options: ["10", "0", "5", "-5"],
+                correct: 1,
+                explanation: "f(5) = -5 + 5 = 0."
+            },
+            {
+                question: "A média de 6, 6, 6 é:",
+                options: ["18", "6", "3", "2"],
+                correct: 1,
+                explanation: "Média = (6 + 6 + 6) ÷ 3 = 18 ÷ 3 = 6."
+            },
+            {
+                question: "Em 3x - 6 = 2x + 2, x vale:",
+                options: ["8", "4", "-4", "2"],
+                correct: 0,
+                explanation: "3x - 6 = 2x + 2 → 3x - 2x = 2 + 6 → x = 8."
+            },
+            {
+                question: "Duas retas paralelas têm:",
+                options: ["Mesmo b", "Mesmo a", "a opostos", "Nenhuma relação"],
+                correct: 1,
+                explanation: "Retas paralelas têm o mesmo coeficiente angular (a)."
+            },
+            {
+                question: "Quanto é 4/8 simplificado?",
+                options: ["2/4", "1/2", "4/8", "8/4"],
+                correct: 1,
+                explanation: "Dividindo por 4: 4/8 = 1/2."
+            },
+            {
+                question: "Se f(x) = 2x + 1, qual é f(0)?",
+                options: ["0", "1", "2", "3"],
+                correct: 1,
+                explanation: "f(0) = 2(0) + 1 = 0 + 1 = 1. Este é o coeficiente linear!"
+            },
+            {
+                question: "A moda de 7, 8, 9, 10 é:",
+                options: ["7", "Não existe moda", "10", "8.5"],
+                correct: 1,
+                explanation: "Nenhum valor se repete, portanto não há moda (amodal)."
+            },
+            {
+                question: "Na equação x/2 + 1 = 6, x é:",
+                options: ["5", "10", "7", "12"],
+                correct: 1,
+                explanation: "x/2 + 1 = 6 → x/2 = 5 → x = 10."
+            },
+            {
+                question: "Se uma função tem a < 0, ela é:",
+                options: ["Crescente", "Decrescente", "Constante", "Linear"],
+                correct: 1,
+                explanation: "Coeficiente angular negativo indica função decrescente."
+            },
+            {
+                question: "Quanto é 3/4 × 4/3?",
+                options: ["12/12 ou 1", "7/7", "12/7", "9/16"],
+                correct: 0,
+                explanation: "3/4 × 4/3 = 12/12 = 1. (São frações inversas!)"
+            },
+            {
+                question: "A mediana de 1, 3, 5, 7, 9, 11 é:",
+                options: ["5", "6", "7", "5.5"],
+                correct: 1,
+                explanation: "Quantidade par: mediana = (5 + 7)/2 = 12/2 = 6."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedAnswer = null;
+
+        function renderQuestion() {
+            const container = document.getElementById('quiz-questions');
+            const q = quizData[currentQuestion];
+            
+            container.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Questão ${currentQuestion + 1} de 50</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options" id="options">
+                        ${q.options.map((opt, idx) => `
+                            <div class="option" onclick="selectOption(${idx})">
+                                ${String.fromCharCode(65 + idx)}) ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="explanation" id="explanation">
+                        <strong>Explicação:</strong> ${q.explanation}
+                    </div>
+                    <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+                        ${currentQuestion < 49 ? 'Próxima Questão →' : 'Finalizar Quiz 🎉'}
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('current-q').textContent = currentQuestion + 1;
+            document.getElementById('progress-fill').style.width = ((currentQuestion + 1) / 50 * 100) + '%';
+        }
+
+        function selectOption(idx) {
+            if (selectedAnswer !== null) return;
+            
+            selectedAnswer = idx;
+            const options = document.querySelectorAll('.option');
+            const q = quizData[currentQuestion];
+            
+            options[idx].classList.add('selected');
+            
+            setTimeout(() => {
+                options[q.correct].classList.add('correct');
+                if (idx !== q.correct) {
+                    options[idx].classList.add('incorrect');
+                }
+                
+                document.getElementById('explanation').classList.add('show');
+                document.getElementById('next-btn').classList.add('show');
+            }, 500);
+        }
+
+        function nextQuestion() {
+            selectedAnswer = null;
+            currentQuestion++;
+            
+            if (currentQuestion >= quizData.length) {
+                document.getElementById('quiz-questions').innerHTML = `
+                    <div class="question-card" style="text-align: center;">
+                        <h2 style="color: #64ffda; font-size: 2.5em; margin-bottom: 20px;">🎉 Parabéns!</h2>
+                        <p style="font-size: 1.3em; margin-bottom: 30px;">Você completou todas as 50 questões do quiz!</p>
+                        <p style="font-size: 1.1em; color: #a0a0a0; margin-bottom: 30px;">
+                            Continue revisando o conteúdo nas outras abas para garantir um excelente desempenho na prova!
+                        </p>
+                        <button class="next-btn show" onclick="restartQuiz()" style="display: inline-block;">
+                            🔄 Reiniciar Quiz
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            renderQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            selectedAnswer = null;
+            renderQuestion();
+        }
+
+        // Inicializar quiz quando a aba for aberta
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuestion();
+        });
+    </script>
+</body>
+</html>
